@@ -65,6 +65,34 @@ header.top.scrolled{border-color:var(--line)}
 .now .tag{display:inline-block;background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;margin:0 6px 6px 0}
 @media(max-width:700px){.now{grid-template-columns:1fr}}
 
+/* fellowship recognition strip */
+.fellow-strip{padding:0 0 clamp(32px,4.5vw,52px)}
+.fellow-card{display:inline-flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 22px 12px 12px;max-width:560px;transition:border-color .2s}
+.fellow-card:hover{border-color:#44443f}
+.fellow-card .fbadge{display:block;flex:none;width:68px;border-radius:10px;overflow:hidden;border:1px solid rgba(233,189,79,.35);line-height:0}
+.fellow-card .fbadge img{width:100%;height:auto;aspect-ratio:578/704;object-fit:cover;transition:transform .25s}
+.fellow-card .fbadge:hover img{transform:scale(1.04)}
+.fellow-card .finfo{min-width:0}
+.fellow-card .feyebrow{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#e9bd4f;margin-bottom:6px;display:block}
+.fellow-card strong{display:block;font:600 16px/1.3 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.fellow-card span.fsub{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+@media(max-width:560px){.fellow-card{display:flex;padding:12px 16px 12px 12px;gap:14px}.fellow-card .fbadge{width:58px}.fellow-card strong{font-size:15px}}
+
+/* wireframe ui preview frame */
+.case-wide{display:block}
+.case-wide .case-copy{max-width:760px}
+.ui-preview{margin:28px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.ui-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#151513;flex-wrap:wrap}
+.ui-bar-left{display:flex;align-items:center;gap:10px;min-width:0}
+.ui-dots{display:inline-flex;gap:6px;flex:none}
+.ui-dots i{width:9px;height:9px;border-radius:50%;background:#3a3a36;display:block}
+.ui-title{font:500 12.5px/1.2 var(--sans);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui-bar a{font:600 12.5px/1.2 var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.ui-bar a:hover{text-decoration:underline}
+.ui-frame{display:block;background:#fff;line-height:0;text-decoration:none;cursor:zoom-in}
+.ui-frame img{width:100%;height:auto;display:block;transition:transform .4s ease}
+.ui-frame:hover img{transform:scale(1.01)}
+
 /* sections */
 section.block{padding:clamp(56px,9vw,120px) 0;border-top:1px solid var(--line)}
 .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(28px,5vw,56px)}
@@ -332,6 +360,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </div>
 </section>
 
+<!-- FELLOWSHIP BADGE -->
+<div class="fellow-strip wrap" aria-label="Fellowship recognition">
+  <div class="fellow-card reveal">
+    <a class="fbadge" href="img/nextleap-top-fellow.jpg" target="_blank" rel="noopener" title="View Top Fellow badge">
+      <img src="img/nextleap-top-fellow.jpg" alt="Vishal Pradeep — NextLeap Product Manager Fellowship Top Fellow badge">
+    </a>
+    <div class="finfo">
+      <span class="feyebrow">Fellowship Recognition</span>
+      <strong>Top Fellow &mdash; NextLeap</strong>
+      <span class="fsub">Cohort-based Product Manager Fellowship</span>
+    </div>
+  </div>
+</div>
+
 <!-- WORK -->
 <section class="block" id="work">
   <div class="wrap">
@@ -340,10 +382,41 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <p>Bajaj Capital &middot; MD Office &middot; Management Trainee - Product Research &middot; Jun 2026 &ndash; present</p>
     </div>
 
+    <!-- RAG Chatbot -->
+    <article class="case case-wide">
+      <div class="case-copy reveal">
+        <div class="meta">01 &middot; RAG-based Chatbot</div>
+        <h3>Health Insurance AI Assistant</h3>
+        <p>Developed a RAG chatbot that answers user queries using Bajaj Capital&rsquo;s health insurance knowledge repository.</p>
+        <ul>
+          <li>Designed as an advisor-facing assistant covering <strong>Select List</strong> health insurance plans from the internal knowledge repository.</li>
+          <li>Wireframe flows support quick prompts to <strong>recommend plans</strong>, <strong>compare two plans</strong>, check <strong>waiting periods</strong>, explain <strong>policy terms</strong>, and look up <strong>claim processes &amp; forms</strong>.</li>
+          <li>Includes category shortcuts (<strong>Best base plans</strong>, <strong>Maternity plans</strong>, <strong>Heart conditions</strong>), recent query history, and an advisor privacy notice against entering client PII.</li>
+        </ul>
+        <div class="tags"><span>RAG chatbot</span><span>Health insurance</span><span>Knowledge repository</span><span>PRD</span><span>Wireframe</span></div>
+        <div class="links">
+          <a class="btn accent" href="https://drive.google.com/file/d/1lVcAgvSoSJj8lZdBQSEwiipPJvByx20v/view?usp=sharing" target="_blank" rel="noopener">View PRD &#8599;</a>
+          <a class="btn ghost" href="img/bajaj-rag-wireframe.jpg" target="_blank" rel="noopener">Open full wireframe &#8599;</a>
+        </div>
+      </div>
+      <figure class="ui-preview reveal">
+        <div class="ui-bar">
+          <div class="ui-bar-left">
+            <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ui-title">Wireframe &middot; UI Preview &mdash; Health Insurance AI Assistant</span>
+          </div>
+          <a href="img/bajaj-rag-wireframe.jpg" target="_blank" rel="noopener">Expand &#8599;</a>
+        </div>
+        <a class="ui-frame" href="img/bajaj-rag-wireframe.jpg" target="_blank" rel="noopener" aria-label="Open full-size Health Insurance AI Assistant wireframe">
+          <img src="img/bajaj-rag-wireframe.jpg" alt="Wireframe UI preview of Bajaj Capital Health Insurance AI Assistant RAG chatbot">
+        </a>
+      </figure>
+    </article>
+
     <!-- Voice AI -->
     <article class="case">
       <div class="reveal">
-        <div class="meta">01 &middot; Voice AI funnel</div>
+        <div class="meta">02 &middot; Voice AI funnel</div>
         <h3>Improving the Voice AI lead conversion funnel</h3>
         <p>AI-led calls to insurance leads were converting badly, and nobody knew where the funnel leaked. I broke the Voice AI journey into measurable product outcomes, compared it side by side with the manual calling process, and improved the metric at each step.</p>
         <ul>
@@ -362,7 +435,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <!-- Internal tool: scroll transformation -->
     <article class="case" style="display:block;padding-bottom:0">
       <div class="reveal" style="max-width:720px;margin-bottom:32px">
-        <div class="meta">02 &middot; Internal tool, 0 &rarr; 1</div>
+        <div class="meta">03 &middot; Internal tool, 0 &rarr; 1</div>
         <h3>From scattered PDFs to a tool RMs actually use</h3>
         <p>Relationship Managers had to dig through long, unstructured PDFs to find policy details and work out which plan suited a customer. I identified the need, defined personas, ran surveys, and refined a policy-comparison tool through usability testing. Scroll to watch the transformation.</p>
       </div>
@@ -398,7 +471,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <!-- PRDs -->
     <article class="case prd2">
       <div class="reveal">
-        <div class="meta">03 &middot; PRDs authored</div>
+        <div class="meta">04 &middot; PRDs authored</div>
         <h3>PRDs for CRM and related product workflows</h3>
         <p>I write the documents that turn a business need into something tech teams and vendors can build, and I author them for the CRM stack the sales teams use every day.</p>
         <ul>
